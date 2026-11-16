@@ -170,6 +170,9 @@ gateway:
     share_hint: 'Sdílejte tyto odkazy s týmem Hermes pro podporu.'
     report_label: 'Hlášení'
     local_refused: '`/debug local` nechává zprávu na počítači, kde Hermes běží, takže z chatu není dostupný. Pošlete `/debug`, ať se souhrnná zpráva nahraje.'
+    nous_refused: 'Nic nebylo nahráno. Soukromá nahrání do Nous odsud nejsou dostupná: spusťte `hermes debug share --nous` v terminálu, nebo použijte Odeslat diagnostiku v desktopové aplikaci. `/debug upload` nahraje souhrn do veřejné vložené stránky.'
+    upload_hint: 'Nic nebylo nahráno. Pošlete `/debug upload` pro nahrání souhrnné zprávy.'
+    upload_hint_local: 'Nic nebylo nahráno. Pošlete `/debug upload` pro nahrání souhrnné zprávy, nebo `/debug local` pro zobrazení zde.'
   deny:
     stale: '❌ Příkaz zamítnut (schválení bylo zastaralé).'
     no_pending: 'Žádný čekající příkaz k odmítnutí.'
@@ -330,6 +333,7 @@ gateway:
     title_error_untitled: "\n⚠️ {error} — relace byla zahájena bez názvu."
     title_empty_untitled: "\n⚠️ Název je po vyčištění prázdný – relace byla zahájena bez názvu."
     tip: "\n✦ Tip: {tip}"
+    paused_left: "\n⚠️ Zprávy ({count}), které jste odeslali během pozastavení předchozí konverzace, jsou stále uloženy u předchozí konverzace a nejsou zodpovězené. Chcete-li je spustit: /resume {session_id}, poté {discard}."
   restart:
     in_progress: '⏳ Restart brány již probíhá...'
     restarting: '♻ Restartování brány. Pokud nebudete upozorněni do 60 sekund, restartujte z konzole pomocí `hermes gateway restart`.'
@@ -429,6 +433,17 @@ gateway:
       provider_usage_plus_estimate: 'využití poskytovatele + odhadované nové zprávy'
     source_line: 'Zdroj: {source}; počty kategorií jsou místní odhady.'
     hint_all: 'Použijte /context all pro náklady jednotlivých dovedností a sad nástrojů.'
+    cache_expired: 'Mezipaměť promptu: vypršela před {ago} ({ttl}, {confidence}); další zpráva zpracuje celý prompt znovu.'
+    cache_maybe_warm: 'Mezipaměť promptu: může být platná až do {until} (maximálně dalších {remaining}; {ttl}, {confidence}).'
+    cache_unknown_moved: 'Mezipaměť promptu: neznámá (trasa, relace nebo kontext se od posledního cachovaného požadavku změnily).'
+    cache_unknown_route: 'Mezipaměť promptu: neznámá (tento poskytovatel nezveřejňuje, jak dlouho mezipaměť uchovává).'
+    cache_unknown_runtime: 'Mezipaměť promptu: neznámá (tento runtime si nastavuje vlastní možnosti mezipaměti, které Hermes nevidí).'
+    cache_unknown_storage: 'Mezipaměť promptu: neznámá (úložiště relací se nepodařilo přečíst).'
+    cache_warm: 'Mezipaměť promptu: platná do {until} (zbývá {remaining}; {ttl}, {confidence}).'
+    cache_confidence:
+      assumed: 'odhad'
+      declared: 'deklarováno'
+      proven: 'ověřeno'
   status:
     header: '📊 **Stav Hermes Gateway**'
     matrix_scope_header: '**Rozsah v Matrixu:**'
@@ -485,8 +500,6 @@ gateway:
     root_new: "Chcete-li zahájit nový paralelní chat s Hermes, otevřete téma Všechny zprávy v horní části tohoto rozhraní bota a pošlete tam libovolnou zprávu. Telegram pro ni vytvoří nové téma.\n\nKaždé téma je nezávislá relace Hermes. Použijte /new uvnitř existujícího tématu jen tehdy, chcete-li nahradit aktuální relaci tohoto tématu."
     new_header: "V tomto tématu byla zahájena nová relace Hermes.\n\nTip: pro paralelní práci otevřete Všechny zprávy a pošlete tam zprávu — vytvoříte tak samostatné téma, místo abyste zde používali /new. /new nahrazuje relaci přiřazenou aktuálnímu tématu."
     help: "/topic — zapne režim více relací v DM (jeden bot, mnoho paralelních chatů)\n\nPoužití:\n  /topic             Zapne režim témat, nebo zobrazí stav, pokud už je zapnutý\n  /topic help        Zobrazí tuto zprávu\n  /topic off         Vypne režim témat a vymaže přiřazení témat\n  /topic <id>        Uvnitř tématu: obnoví předchozí relaci podle ID\n\nJak to funguje:\n1. Spusťte /topic jednou v tomto DM — Hermes ověří, že jsou v BotFather\n   zapnutá nastavení Threads, a zapne režim více relací.\n2. Klepněte na Všechny zprávy v horní části rozhraní bota a odešlete libovolnou zprávu.\n   Telegram pro ni vytvoří nové téma; každé téma je\n   nezávislá relace Hermes (nová historie, nový kontext).\n3. Hlavní soukromý chat bude sloužit jako rozcestník systémových příkazů — posílejte tam /topic, /status,\n   /help, /usage. Běžné požadavky posílejte do tématu.\n4. /new uvnitř tématu resetuje pouze relaci daného tématu.\n5. /topic <id> uvnitř tématu obnoví do něj starou relaci."
-    system_topic_name: 'Systém'
-    system_topic_intro: 'Systémové téma pro příkazy a stav Hermes.'
     setup_image_caption: 'BotFather → Nastavení bota → Nastavení vláken'
     no_chat_id: 'Nepodařilo se určit ID chatu.'
     mode_not_enabled: 'Režim témat s více relacemi pro tento chat momentálně není zapnutý.'
@@ -526,6 +539,7 @@ gateway:
     last_lines: "{msg}\n\nPoslední řádky:\n```\n{tail}\n```"
     managed_action: 'aktualizovat Hermes Agent'
     not_applicable: "✗ `hermes update` nelze použít pro tuto instalaci ({method}).\nAktualizujte pomocí: {command}"
+    already_running: '⏳ Aktualizace už běží; na její výzvy odpovídá jen ten, kdo ji spustil. Počkejte na dokončení a zkuste /update znovu.'
   usage:
     rate_limits: '⏱️ **Omezení počtu požadavků:** {state}'
     header_session: '📊 **Použití tokenu relace**'
@@ -610,6 +624,7 @@ gateway:
     none_marker: '(žádné)'
     none_value: 'žádné'
     unknown_value: 'neznámé'
+    fallback_model_suffix: ' — záložní pro `{primary}`'
   exec_approval:
     header: 'Hermes chce spustit příkaz, který vyžaduje vaše schválení'
     reason_label: 'Důvod označení'
@@ -630,6 +645,11 @@ gateway:
     text_choice_joiner: ', '
     text_choice_last: ", nebo {choice}.\n"
     text_body: "{heading}\n```\n{command}\n```\n{reason_label}: {reason}\n\n"
+    not_requester: 'Na toto schválení může odpovědět jen {requester}.'
+    not_requester_admins_only: 'Na toto schválení může odpovědět jen správce nebo uvedený schvalovatel.'
+    text_prompt_deny_only: 'Úplná výzva ke schválení je pro tuto platformu příliš dlouhá, proto je nabídnuto jen Zamítnout. Prohlédněte si ji v CLI nebo desktopové aplikaci.'
+    truncated_deny_only: 'Náhled zkrácen ({total} znaků) a úplný příkaz zde nelze zobrazit, proto je nabídnuto jen Zamítnout. Prohlédněte si jej v CLI nebo desktopové aplikaci.'
+    truncated_full_above: 'Náhled zkrácen: úplný příkaz ({total} znaků) je ve zprávě výše.'
   notify:
     media_kind:
       audio: 'zvuk'
@@ -640,8 +660,6 @@ gateway:
     media_delivery_failed_with_name: '⚠️ Nepodařilo se doručit přílohu ({kind}, {file_name}).'
     delivery_failed_retry: '⚠️ Doručení zprávy po několika pokusech selhalo. Zkuste to znovu — váš požadavek byl zpracován, ale odpověď se nepodařilo odeslat.'
     plain_fallback_prefix: "(Formátování odpovědi selhalo, prostý text:)\n\n{content}"
-    turn_error_no_details: 'nejsou k dispozici žádné podrobnosti'
-    turn_error_detailed: "Omlouvám se, došlo k chybě ({error_type}).\n{error_detail}\nZkuste to znovu nebo použijte /reset pro novou relaci."
     turn_error: 'Omlouvám se, došlo k chybě.'
     context_injection_refused: 'Vložení kontextu bylo odmítnuto.'
     no_home_channel: "📬 Pro {platform} není nastaven domovský kanál. Domovský kanál je místo, kam Hermes doručuje výsledky úloh cron a zprávy mezi platformami.\n\nNapište {sethome_cmd}, aby se tento chat stal vaším domovským kanálem, nebo tuto zprávu ignorujte."
@@ -750,6 +768,8 @@ gateway:
     unknown_mode: 'Neznámý režim `{arg}`. Použijte `/busy queue`, `/busy steer` nebo `/busy interrupt`.'
     save_failed: 'Režim vstupu při zaneprázdnění se nepodařilo uložit do konfigurace. Režim zůstal nezměněn.'
     set: "Režim vstupu při zaneprázdnění nastaven na **`{mode}`** (uloženo).\n_{behavior}_"
+    setup_timeout: '⏳ Příprava tahu se zablokovala bez aktivity agenta, a proto byla zrušena. Pošlete prosím zprávu znovu.'
+    setup_waiting: '⏳ Tento tah se stále spouští ({minutes} min, zatím žádná aktivita agenta). Vaše zpráva čeká ve frontě. Pomocí /stop zrušíte ji i vše ve frontě.'
   pause:
     resumed: '▶️ Obnoveno — nová práce je opět přijímána.'
     not_paused: 'Hermes nebyl pozastaven.'
@@ -798,6 +818,7 @@ gateway:
     ack_generate: 'Generuji AGENTS.md na základě průzkumu projektu…'
   moa:
     prepare_failed: 'Nepodařilo se připravit tah MoA.'
+    managed_session: '/moa není v této relaci dostupné: relace v bezpečném režimu, relace bez konfigurace, kanban a relace spravovaných pracovníků běží každý tah na vlastním modelu. Pošlete prompt bez /moa.'
   quick_command:
     no_output: 'Příkaz nevrátil žádný výstup.'
     timed_out: 'Rychlý příkaz vypršel (30 s).'
@@ -975,9 +996,6 @@ platform:
     approved: '✅ Schváleno.'
     denied: '❌ Zamítnuto.'
     approval_expired: '⌛ Platnost schválení vypršela — příkaz nebyl spuštěn (již vypršel časový limit nebo bylo rozhodnuto jinde).'
-  yuanbao:
-    slow_response_notice: 'Tento úkol je trochu složitější — stále na něm pracuji, prosím vydržte...'
-    owner_command_denied: '⚠️ {command} je k dispozici pouze tvůrci v režimu soukromého chatu'
   shared:
     truncated_suffix: "\n...(zkráceno)"
     unknown: 'neznámé'
@@ -991,6 +1009,17 @@ platform:
       video_failed: '⚠️ Nepodařilo se doručit přílohu s videem.'
       file_failed: '⚠️ Nepodařilo se doručit přílohu se souborem ({name}).'
       attachment_failed: '⚠️ Přílohu se nepodařilo doručit.'
+    response_as_file: '📎 Dlouhá odpověď: celý text je v příloze.'
+    vault_code:
+      body: '{site} žádá jednorázový kód (SMS nebo e-mail). Stiskněte tlačítko a napište jej do formuláře, který se otevře: kód jde přímo do stránky a nikdy se neposílá sem.'
+      button: 'Zadat kód'
+      ended: 'Tento požadavek na kód skončil; nic nebylo zadáno.'
+      input_label: 'Jednorázový kód'
+      modal_title: 'Kód pro {site}'
+      not_author: 'Kód může zadat jen ten, kdo tento požadavek zahájil.'
+      submitted: 'Kód odeslán; vkládám jej do stránky.'
+      submitted_footer: '✓ Kód odeslán'
+      title: '🔐 Ověřovací kód pro {site}'
   weixin:
     voice_as_attachment: '[hlasová zpráva jako příloha]'
   signal:
@@ -1169,8 +1198,6 @@ platform:
         unknown: 'Neznámá dovednost: `{name}`. Začněte psát a zobrazí se návrhy automatického doplňování.'
       auto_args_description: 'Argumenty: {args_hint}'
       auto_description_fallback: 'Spustit /{name}'
-    limits:
-      response_truncated: '⚠️ **Odpověď byla zkrácena** — překročila limit doručení (počet zpráv: {max_messages}). Počet nedoručených znaků: {dropped_chars}; úplná odpověď je v protokolech relace.'
     forum:
       default_title: 'Nový příspěvek'
     voice:
@@ -1258,6 +1285,11 @@ platform:
       update_answered: 'Výzva aktualizace zodpovězena: {answer}'
       affirm_word: 'Ano'
       negate_word: 'Ne'
+      multi_hint: 'Vyberte jednu nebo více možností a klepněte na Odeslat.'
+      select_one: 'Nejprve vyberte alespoň jednu možnost.'
+      selected_count: 'Vybráno: {count}'
+      send: '✅ Odeslat'
+      toggle_failed: 'Výběr se nepodařilo změnit — klepněte znovu.'
     media:
       download_failed: '⚠️ Nepodařilo se stáhnout položku. Typ: {kind}{name} ({error}). Zkuste odeslání zopakovat.'
       named_suffix: ' ({name})'
@@ -1287,6 +1319,9 @@ platform:
       appended_by: '— {user}: {label}'
     user_fallback: 'Uživatel'
     install_hint: 'Nainstalujte podporu Telegramu příkazem `hermes setup`.'
+    vault_code:
+      body: 'Odpovězte na tuto zprávu kódem. Hermes vaši odpověď hned smaže a kód vloží do stránky; model jej nikdy neuvidí.'
+      delete_failed: 'Vaši odpověď zde nelze smazat. Smažte ji prosím sami.'
   slack:
     approval:
       fallback_text: '⚠️ Vyžadováno schválení příkazu: {command}'
@@ -1393,6 +1428,12 @@ platform:
     media:
       gif_downgraded: '[GIF převeden na soubor]'
       gif_downgraded_caption: "[GIF převeden na soubor]\n{caption}"
+    clarify:
+      awaiting_typed: 'Čekám na odpověď od {user}…'
+      other: '✏️ Jiné (napsat odpověď)'
+      title: 'Hermes potřebuje váš vstup'
+    picker:
+      apply_error: 'Chyba při uplatnění výběru: {error}'
   google_chat:
     clarify:
       other_button: 'Jiné / napište odpověď'
@@ -1701,6 +1742,8 @@ slash:
     description: 'Nahrát diagnostické hlášení (informace o systému + protokoly) a získat odkazy ke sdílení'
   quit:
     description: 'Ukončit CLI (pomocí --delete odstraníte i historii relace)'
+  rewind:
+    description: 'Vrátit se k dřívějšímu promptu, upravit jej a odeslat znovu, nebo z něj rozvětvit relaci (Esc Esc)'
 cli:
   modern:
     hint_commands: 'příkazy'
@@ -2171,6 +2214,7 @@ cli:
     shutting_down: 'Vypínání… (dokončuji relaci)'
     session_deleted: '✓ Relace {session_id} smazána'
     session_delete_missing: '✗ Relace {session_id} nenalezena ke smazání'
+    vscode_images_hint: 'VS Code zde umí zobrazit obrázky v plném rozlišení: zapněte terminal.integrated.enableImages v nastavení.'
   voice:
     err_termux_app_missing: "Byl zjištěn balíček příkazů Termux:API, ale chybí aplikace pro Android.\nNainstalujte nebo aktualizujte aplikaci Termux:API pro Android a poté zkuste znovu /voice on."
     err_mic_access: "Hlasový režim potřebuje přístup k mikrofonu.\nSpusťte pkg install termux-api a nainstalujte aplikaci Termux:API pro Android a poté zkuste znovu /voice on."
@@ -2624,6 +2668,7 @@ cli:
     stash_header_other: '📌 Odložené položky (počet: {count})'
     stash_footer: '↑↓ Enter=obnovit  D=smazat  Esc'
     stash_footer_compact: '↑↓ ⏎ D Esc'
+    ctx_fallback: ' záložní'
   stream:
     busy_skills_search: 'Vyhledávám dovednosti...'
     busy_skills_browse: 'Načítám dovednosti...'
@@ -3362,6 +3407,24 @@ cli:
     sweep_archived_removed: 'archivováno + odstraněno → {ref}'
     clean_up_manually: 'Ruční vyčištění: git worktree remove --force {path}'
     cleaned_up: '✓ Pracovní strom vyčištěn: {path}'
+  backtrack:
+    edit_cancelled: '↺ Vrácení zrušeno; nic nebylo odstraněno.'
+    editing_hint: '↺ Úprava promptu {number} — Enter vrátí sem a odešle · Esc Esc zruší'
+    forked: '⑂ Rozvětveno před promptem {number}; původní relace {parent} zůstává beze změny. Upravte prompt níže a stiskněte Enter pro odeslání.'
+    invalid: '(._.) Žádný prompt {value} — vyberte 1 až {total}.'
+    keys_hint: 'Procházení přepisu · ↑↓/jk posun · ←→/hl prompty · ↵ upravit · f rozvětvit · esc zpět'
+    no_previous: 'Žádná předchozí zpráva k úpravě.'
+    nothing: '(._.) Žádné dřívější prompty, ke kterým by se dalo vrátit.'
+    prime_hint: 'esc znovu pro úpravu předchozí zprávy'
+    rewind_failed: '(x_x) Vrácení selhalo; historie nebyla změněna: {error}'
+    rewound: '↺ Vráceno na prompt {number} (archivováno zpráv: {count}); odesílám úpravu.'
+    target_changed: '(x_x) Relace se od výběru promptu {number} změnila; nic nebylo odstraněno. Vaše úprava je zpět v poli pro psaní.'
+    title: '↺ Přepis — vyberte prompt k úpravě'
+    usage: 'Použití: /rewind [N | fork N]'
+  gateway_restart:
+    stopped: 'Čekání na restart Hermese ukončeno; nic nebylo spuštěno.'
+    timed_out: 'Hermes se po restartu včas nevrátil. Zkontrolujte `hermes gateway status` a poté znovu spusťte `hermes`.'
+    waiting: 'Hermes se restartuje kvůli dokončení aktualizace nebo restartu; čekám, až se vrátí…'
 display:
   verb:
     web_search: 'Prohledávám web'
@@ -3956,3 +4019,7 @@ plan_usage:
   then_wait: 'do té doby jen modely zdarma'
   then_wait_large: 'velké modely pozastaveny do té doby'
 
+shared:
+  undo_rollback:
+    list: '↶ Soubory změněné ve vrácených tazích: {files}. Spusťte /rollback pro zobrazení kontrolních bodů a jejich obnovení.'
+    more: '+{count} dalších'
