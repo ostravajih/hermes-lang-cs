@@ -23,11 +23,11 @@ Without the pack, a personal overlay also works: drop `locales/cs.yaml` (and opt
 
 | Surface | File | Keys |
 | --- | --- | --- |
-| Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3574 |
+| Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3577 |
 | Ink TUI | `locales/cs.tui.yaml` | 1443 |
-| Hermes Desktop | `locales/cs.desktop.yaml` | 5489 |
+| Hermes Desktop | `locales/cs.desktop.yaml` | 5539 |
 
-Key sets are kept equal to the English catalogs of Hermes Agent `f65af53f28` (2026-11-15), verified by
+Key sets are kept equal to the English catalogs of Hermes Agent `249dc60308` (2026-11-23), verified by
 flattening both sides and diffing the key sets, including function-backed entries.
 
 ### Known fallbacks
@@ -35,7 +35,7 @@ flattening both sides and diffing the key sets, including function-backed entrie
 Entries whose English value is a *function with branching* (plural counts such as `cron.count`,
 `sidebar.messageCount`, or labels that swap on a condition such as
 `assistant.thread.errorSwitchToModel`) cannot be expressed as a single template in the pack format.
-Those 120 Desktop keys (plus two array values) and two Ink TUI keys (the image counts in
+Those 122 Desktop keys (plus four array values) and two Ink TUI keys (the image counts in
 `canonical.queue.imagesNotRestored` / `slashCmd.core.rewind.imagesKeptAsNotes`) are left out on
 purpose and render in English rather than in a wrong Czech form ("1 zpráv"). The core catalog has no
 such gaps: positional `{0}` templates cover every function-backed entry there.
@@ -53,7 +53,7 @@ as a HIGH-severity finding, and the visible result is identical without it.
 Hand-reviewed Czech catalogs maintained at
 [ostravajih/hermes-agent `feat/i18n-czech`](https://github.com/ostravajih/hermes-agent/tree/feat/i18n-czech)
 (upstream PR [NousResearch/hermes-agent#105503](https://github.com/NousResearch/hermes-agent/pull/105503)),
-synced against `upstream/main` (`f65af53f28`) on 2026-11-16. This pack ships the same text so Czech users are not
+synced against `upstream/main` (`249dc60308`) on 2026-11-23. This pack ships the same text so Czech users are not
 blocked while that PR waits for review; if the PR lands, the bundled locale and this pack agree.
 
 ## License

@@ -440,6 +440,9 @@ gateway:
     cache_unknown_runtime: 'Mezipaměť promptu: neznámá (tento runtime si nastavuje vlastní možnosti mezipaměti, které Hermes nevidí).'
     cache_unknown_storage: 'Mezipaměť promptu: neznámá (úložiště relací se nepodařilo přečíst).'
     cache_warm: 'Mezipaměť promptu: platná do {until} (zbývá {remaining}; {ttl}, {confidence}).'
+    cache_warming_off: 'Udržování mezipaměti: vypnuto (dvakrát zmeškáno).'
+    cache_tier_pending: 'Úroveň: 5 min do prvního pozastavení nad 5 minut, poté 1 h.'
+    cache_learned: 'Naučeno: {rule}.'
     cache_confidence:
       assumed: 'odhad'
       declared: 'deklarováno'
