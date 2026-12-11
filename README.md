@@ -23,11 +23,11 @@ Without the pack, a personal overlay also works: drop `locales/cs.yaml` (and opt
 
 | Surface | File | Keys |
 | --- | --- | --- |
-| Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3577 |
-| Ink TUI | `locales/cs.tui.yaml` | 1443 |
-| Hermes Desktop | `locales/cs.desktop.yaml` | 5539 |
+| Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3553 |
+| Ink TUI | `locales/cs.tui.yaml` | 1460 |
+| Hermes Desktop | `locales/cs.desktop.yaml` | 6010 |
 
-Key sets are kept equal to the English catalogs of Hermes Agent `249dc60308` (2026-11-23), verified by
+Key sets are kept equal to the English catalogs of Hermes Agent `e7e9a6705c` (2026-12-11), verified by
 flattening both sides and diffing the key sets, including function-backed entries.
 
 ### Known fallbacks
@@ -35,10 +35,10 @@ flattening both sides and diffing the key sets, including function-backed entrie
 Entries whose English value is a *function with branching* (plural counts such as `cron.count`,
 `sidebar.messageCount`, or labels that swap on a condition such as
 `assistant.thread.errorSwitchToModel`) cannot be expressed as a single template in the pack format.
-Those 122 Desktop keys (plus four array values) and two Ink TUI keys (the image counts in
-`canonical.queue.imagesNotRestored` / `slashCmd.core.rewind.imagesKeptAsNotes`) are left out on
-purpose and render in English rather than in a wrong Czech form ("1 zpráv"). The core catalog has no
-such gaps: positional `{0}` templates cover every function-backed entry there.
+Those 147 Desktop keys (including four array values) and three Ink TUI keys
+(`canonical.queue.imagesNotRestored`, `slash.retired`, `slashCmd.core.rewind.imagesKeptAsNotes`) are
+left out on purpose and render in English rather than in a wrong Czech form ("1 zpráv"). The core
+catalog has no such gaps: positional `{0}` templates cover every function-backed entry there.
 
 `settings.sessions.defaultDirUpdated` is a special case: its English value takes an optional keyboard
 shortcut and wraps it in brackets only when present, which a pack template cannot do, so it is left out
