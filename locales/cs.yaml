@@ -600,6 +600,7 @@ gateway:
   voice:
     enabled_voice_only: "Hlasový režim povolen.\nKdyž odešlete hlasové zprávy, odpovím hlasem.\nPomocí /voice tts získáte hlasové odpovědi na všechny zprávy."
     disabled_text: 'Hlasový režim deaktivován. Textové odpovědi.'
+    reply_failed: 'Hlasovou odpověď se nepodařilo odeslat: {error}'
     tts_enabled: "Auto-TTS povoleno.\nVšechny odpovědi budou obsahovat hlasovou zprávu."
     status_mode: 'Hlasový režim: {label}'
     status_channel: 'Hlasový kanál: #{channel}'
@@ -621,6 +622,8 @@ gateway:
     channel_deps_missing: 'Chybí závislosti pro hlas (PyNaCl / davey). Spusťte: `{hint}`'
     channel_join_permissions: 'Připojení k hlasovému kanálu se nezdařilo. Zkontrolujte oprávnění bota (Connect + Speak).'
     channel_joined: "Připojeno k hlasovému kanálu **{name}**.\nBudu předčítat své odpovědi a naslouchat vám. Pro odpojení použijte /voice leave."
+    channel_pipeline_supervisor: 'Hlasový tok: **realtime supervizor (grok)** — okamžité odpovědi, skutečnou práci dostává Hermes.'
+    channel_pipeline_classic: 'Hlasový tok: **klasický přepis** (nahrání → STT → agent → TTS).'
     channel_not_joined: 'Nejste v hlasovém kanálu.'
     channel_left: 'Hlasový kanál opuštěn.'
     transcript_echo: '**[Hlas]** <@{user}>: {text}'
@@ -1222,6 +1225,7 @@ platform:
       ack_4: 'Vteřinku.'
       ack_5: 'Už na tom pracuji.'
       left_inactivity: 'Hlasový kanál opuštěn (vypršení nečinnosti).'
+      realtime_lost: '*Realtime hlas ztracen — přecházím na klasický přepis.*'
     security:
       unauthorized_slash_alert: "⚠️ Neoprávněný pokus o slash příkaz Discord\nUživatel: {user_name} ({user_id})\nKanál: {chan_id} (server {guild_id})\nPříkaz: {command_text}\nDůvod: {reason}"
     thread:
@@ -2238,6 +2242,31 @@ cli:
     label_recording: '  Nahrávání: {value}'
     label_record_key: '  Klávesa nahrávání: {shortcut}'
     label_requirements: 'Požadavky:'
+    realtime:
+      enabled_suffix: ' — realtime (grok)'
+      auto_listen_hint: 'Poslech se spustí automaticky — stačí mluvit'
+      record_key_hint: '{shortcut} pro pozastavení/obnovení poslechu'
+      start_failed: 'Realtime hlas se nepodařilo spustit: {error}'
+      connecting: 'Připojuji realtime hlas (grok)…'
+      input_unavailable: 'Hlasový vstup není dostupný: {error}'
+      paused: 'Realtime poslech pozastaven — {shortcut} pro obnovení.'
+      idle_paused: 'Dlouho žádná řeč — realtime poslech pozastaven ({shortcut} pro obnovení).'
+      unsaid: 'Nevysloveno (hlasový chat skončil během pozastavení): {text}'
+      ready: '🎙 Realtime hlas připraven — stačí mluvit.'
+      ready_hint: '({shortcut} pozastaví)'
+      reconnecting: 'Realtime hlas se znovu připojuje…'
+      unavailable: 'Realtime hlas není dostupný ({detail}).'
+      configured_unavailable: 'Realtime hlas je nastaven, ale není dostupný: {detail}'
+      approval_spoken: 'Hermes potřebuje vaše schválení v terminálu.'
+      status_line: '  Realtime:  {state} — xAI grok S2S, mozek: {brain}'
+      state_live: '{connection}, {listening}'
+      state_connected: 'připojeno'
+      state_connecting: 'připojuji'
+      state_listening: 'poslouchám'
+      state_paused: 'pozastaveno'
+      state_failed: 'selhalo (aktivní klasický režim)'
+      state_idle: 'zapnuto (neaktivní)'
+      brain_supervisor: 'supervizor (grok konverzuje, Hermes konzultuje)'
   render:
     response_transformed: '[Odpověď transformována po streamování]'
     banner_tagline: '{name} - framework pro AI agenty'
@@ -2293,6 +2322,7 @@ cli:
     process_goal_label: 'proces na pozadí'
     last_output: 'naposledy: {detail}'
     starting: 'spouští se'
+    running: 'běží'
     exit_code: 'návratový kód {code}'
     verdict_killed: 'násilně ukončen'
     verdict_lost: 'ztracen'
@@ -3955,6 +3985,12 @@ tips:
     p09: 'Vysvětlete tuto chybu a jak ji opravit'
     p10: 'Nastavte připomínku nebo naplánujte opakující se úkol'
     p11: 'Napište / pro procházení příkazů nebo Ctrl+P pro paletu'
+account_usage:
+  persistent:
+    summary: '{label}: využito {used} % (zbývá {remaining} %)'
+    reset: 'Obnoví se {time}'
+    shares: 'Podíl využití podle modelu:'
+    unavailable: 'Využití je dočasně nedostupné'
 plan_usage:
   level_free: 'Zdarma'
   limit_day: 'denní'
