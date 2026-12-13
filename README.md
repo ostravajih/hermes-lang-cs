@@ -25,7 +25,8 @@ Without the pack, a personal overlay also works: drop `locales/cs.yaml` (and opt
 | --- | --- | --- |
 | Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3586 |
 | Ink TUI | `locales/cs.tui.yaml` | 1462 |
-| Hermes Desktop | `locales/cs.desktop.yaml` | 6125 |
+| Hermes Desktop catalog | `locales/cs.desktop.yaml` | 6125 |
+| Desktop redesigned shell (`redesign.*`) | `locales/cs.desktop.yaml` | 1171 |
 
 Key sets are kept equal to the English catalogs of Hermes Agent `f4affc580d` (2026-12-12), verified by
 flattening both sides and diffing the key sets, including function-backed entries.
@@ -35,7 +36,9 @@ flattening both sides and diffing the key sets, including function-backed entrie
 Entries whose English value is a *function with branching* (plural counts such as `cron.count`,
 `sidebar.messageCount`, or labels that swap on a condition such as
 `assistant.thread.errorSwitchToModel`) cannot be expressed as a single template in the pack format.
-Those 151 Desktop keys (including four array values) and three Ink TUI keys
+Those ~150 Desktop catalog keys (including four array values), five `redesign.*` entries whose
+English value needs structured arguments (a schedule object, a balance amount), the 168 field-copy and
+`intro.` keys the Desktop generates from `defineFieldCopy`, and three Ink TUI keys
 (`canonical.queue.imagesNotRestored`, `slash.retired`, `slashCmd.core.rewind.imagesKeptAsNotes`) are
 left out on purpose and render in English rather than in a wrong Czech form ("1 zpráv"). The core
 catalog has no such gaps: positional `{0}` templates cover every function-backed entry there.
