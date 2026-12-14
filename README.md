@@ -23,12 +23,12 @@ Without the pack, a personal overlay also works: drop `locales/cs.yaml` (and opt
 
 | Surface | File | Keys |
 | --- | --- | --- |
-| Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3586 |
+| Core (CLI, gateway, approvals, tips) | `locales/cs.yaml` | 3587 |
 | Ink TUI | `locales/cs.tui.yaml` | 1462 |
-| Hermes Desktop catalog | `locales/cs.desktop.yaml` | 6125 |
-| Desktop redesigned shell (`redesign.*`) | `locales/cs.desktop.yaml` | 1171 |
+| Hermes Desktop catalog | `locales/cs.desktop.yaml` | 6161 |
+| Desktop redesigned shell (`redesign.*`) | `locales/cs.desktop.yaml` | 1209 |
 
-Key sets are kept equal to the English catalogs of Hermes Agent `f4affc580d` (2026-12-12), verified by
+Key sets are kept equal to the English catalogs of Hermes Agent `776a61c84b` (2026-12-14), verified by
 flattening both sides and diffing the key sets, including function-backed entries.
 
 ### Known fallbacks
@@ -36,12 +36,19 @@ flattening both sides and diffing the key sets, including function-backed entrie
 Entries whose English value is a *function with branching* (plural counts such as `cron.count`,
 `sidebar.messageCount`, or labels that swap on a condition such as
 `assistant.thread.errorSwitchToModel`) cannot be expressed as a single template in the pack format.
-Those ~150 Desktop catalog keys (including four array values), five `redesign.*` entries whose
-English value needs structured arguments (a schedule object, a balance amount), the 168 field-copy and
-`intro.` keys the Desktop generates from `defineFieldCopy`, and three Ink TUI keys
+158 Desktop keys are left out for that reason — 152 in the classic catalog (including array values) and 6
+in the redesigned shell's copy modules, whose English value is a branching function or the empty string —
+plus five `redesign.*` entries whose English value needs structured arguments (a schedule object, a
+balance amount).
+
+A further 22 Desktop keys are listed in the English key list but carry no English value anywhere
+accessible (`redesign.agentSettingsEditor.generalPage.*`, 19 keys, and `redesign.readingWidthLabels.*`,
+3 keys), so they cannot be translated and render in English. Three Ink TUI keys
 (`canonical.queue.imagesNotRestored`, `slash.retired`, `slashCmd.core.rewind.imagesKeptAsNotes`) are
-left out on purpose and render in English rather than in a wrong Czech form ("1 zpráv"). The core
-catalog has no such gaps: positional `{0}` templates cover every function-backed entry there.
+also left out on purpose.
+
+Everything else is translated rather than replaced by a wrong Czech form ("1 zpráv"). The core catalog
+has no such gaps: positional `{0}` templates cover every function-backed entry there.
 
 `settings.sessions.defaultDirUpdated` is a special case: its English value takes an optional keyboard
 shortcut and wraps it in brackets only when present, which a pack template cannot do, so it is left out
@@ -56,7 +63,7 @@ as a HIGH-severity finding, and the visible result is identical without it.
 Hand-reviewed Czech catalogs maintained at
 [ostravajih/hermes-agent `feat/i18n-czech`](https://github.com/ostravajih/hermes-agent/tree/feat/i18n-czech)
 (upstream PR [NousResearch/hermes-agent#105503](https://github.com/NousResearch/hermes-agent/pull/105503)),
-synced against `upstream/main` (`f4affc580d`) on 2026-12-13. This pack ships the same text so Czech users are not
+synced against `upstream/main` (`776a61c84b`) on 2026-12-14. This pack ships the same text so Czech users are not
 blocked while that PR waits for review; if the PR lands, the bundled locale and this pack agree.
 
 ## License

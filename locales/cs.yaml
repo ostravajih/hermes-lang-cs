@@ -220,6 +220,8 @@ gateway:
     invalid: 'Neplatný cíl: {error}'
     set: "⊙ Cíl nastaven (rozpočet na {budget} tahů): {goal}\nBudu pracovat, dokud cíl nesplním, dokud ho nepozastavíte/nevymažete nebo dokud se nevyčerpá rozpočet.\nOvládání: /goal status · /goal pause · /goal resume · /goal clear"
     gate_add_admin_only: '⛔ /goal gate add vyžaduje výslovně nakonfigurovaného správce brány (allow_admin_from pro přímé zprávy, group_allow_admin_from pro skupiny).'
+    continue_range: '/goal continue: N musí být 1–{max} tahů.'
+    round_budget: 'Ještě {turns} tahů, než se znovu pozastaví.'
   help:
     header: "📖 **Příkazy Hermes**\n"
     skill_header: "\n⚡ **Příkazy dovedností** ({count} aktivních):"
@@ -2531,7 +2533,6 @@ cli:
     provider_setup_incomplete: "Nastavení poskytovatele nebylo dokončeno. Spusťte 'hermes model' a zkuste to znovu."
     unknown_toolsets: 'Upozornění: Neznámé sady nástrojů: {names}'
     stdin_unusable: "\nChyba: stdin nelze použít ({error}).\nMůže k tomu dojít u některých instalací Pythonu (např. cPython spravovaný přes uv na macOS),\nkde kqueue nedokáže zaregistrovat fd 0.\nZkuste přeinstalovat Python přes pyenv nebo Homebrew a poté znovu spusťte: hermes setup"
-    warning: 'Upozornění: {warning}'
   chat:
     initializing_agent: 'Inicializuji agenta...'
     context_refs: '[@ kontext: počet odkazů: {count}, počet tokenů: {tokens}]'
