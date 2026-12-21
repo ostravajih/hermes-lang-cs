@@ -116,13 +116,52 @@ assistant.approval.alwaysAllow: "Vždy povolit"
 assistant.approval.alwaysAllowMenu: "Vždy povolit…"
 assistant.approval.alwaysDescription: "Vzor „{0}“ se přidá do trvalého seznamu povolených příkazů (~/.hermes/config.yaml). Hermes se už nebude ptát na podobné příkazy — ani v této, ani v žádné budoucí relaci."
 assistant.approval.alwaysTitle: "Vždy povolit tento příkaz?"
+assistant.approval.boundary.availability.configured: "Nastaveno, zatím neověřeno"
+assistant.approval.boundary.availability.unavailable: "Nedostupné"
+assistant.approval.boundary.availability.unknown: "Neznámé"
+assistant.approval.boundary.availability.verified: "Právě ověřeno"
+assistant.approval.boundary.availabilityLabel: "Dostupné"
+assistant.approval.boundary.device: "Váš počítač"
+assistant.approval.boundary.files.device: "Celý váš počítač"
+assistant.approval.boundary.files.host: "Celý ten hostitel"
+assistant.approval.boundary.files.unknown: "Nenahlášeno"
+assistant.approval.boundary.filesLabel: "Soubory"
+assistant.approval.boundary.filesMore: "+{0} dalších"
+assistant.approval.boundary.filesNone: "Žádné složky nejsou připojené"
+assistant.approval.boundary.hostAccess: "přístup k hostiteli zapnut"
+assistant.approval.boundary.hostLabel: "Kde"
+assistant.approval.boundary.network.off: "Vypnuto"
+assistant.approval.boundary.network.on: "Zapnuto"
+assistant.approval.boundary.network.unknown: "Nenahlášeno"
+assistant.approval.boundary.network.unrestricted: "Bez limitu sandboxu"
+assistant.approval.boundary.networkLabel: "Síť"
+assistant.approval.boundary.source.configured: "nastaveno"
+assistant.approval.boundary.source.unknown: "neznámé"
+assistant.approval.boundary.source.verified: "ověřeno"
+assistant.approval.boundary.toolHost: "Hostitel nástrojů agenta"
+assistant.approval.boundary.unavailableNotice: "Teď není dostupné. Tento příkaz se nespustí a Hermes ho nespustí ani nikde jinde."
 assistant.approval.command: "Příkaz"
 assistant.approval.commandDetails: "Podrobnosti příkazu"
 assistant.approval.deny: 'Odmítnout'
 assistant.approval.denyReason: 'Důvod odmítnutí'
 assistant.approval.denyReasonPlaceholder: 'Řekněte Hermesovi proč (nepovinné)'
+assistant.approval.device.allow: "Povolit"
+assistant.approval.device.askBody: "Může zde spouštět příkazy, upravovat soubory a používat aplikace, přes vaše obvyklé schvalování příkazů. „Nepovolit“ to pro daného agenta vypne; zapnout to zase můžete na jeho stránce."
+assistant.approval.device.askFailed: "Vaši odpověď se nepodařilo uložit"
 assistant.approval.device.badge: 'Váš počítač'
 assistant.approval.device.badgeHint: 'Toto běželo na vašem počítači, ne tam, kde běží agent.'
+assistant.approval.device.deny: "Nepovolit"
+assistant.approval.effect.accountUnknown: "přihlášený účet (známý až po prvním volání této aplikace)"
+assistant.approval.effect.actsAs: "Jedná jako"
+assistant.approval.effect.deletesIn: "Maže v"
+assistant.approval.effect.draftFor: "Návrh pro"
+assistant.approval.effect.draftNotSent: "Uloženo jako návrh. Nic se neodešle."
+assistant.approval.effect.notUndoable: "Nelze vrátit zpět."
+assistant.approval.effect.recipientsUnread: "příjemce Hermes nečte"
+assistant.approval.effect.sendsTo: "Odesílá na"
+assistant.approval.effect.undoUnknown: "Hermes nedokáže říct, jestli to lze vrátit zpět."
+assistant.approval.effect.undoable: "Lze vrátit zpět."
+assistant.approval.effect.unread: "Hermes nečte"
 assistant.approval.gatewayDisconnected: "Hermes je nyní offline. Příkaz stále čeká na vaše rozhodnutí až do vypršení časového limitu schválení. Znovu se připojte a odpověď odešlete."
 assistant.approval.jumpToApproval: "Je vyžadováno schválení"
 assistant.approval.moreOptions: "Další možnosti schválení"
@@ -134,6 +173,13 @@ assistant.approval.openSafetySettings: "Otevřít nastavení bezpečnosti"
 assistant.approval.reconnect: "Znovu připojit"
 assistant.approval.reject: "Odmítnout"
 assistant.approval.run: "Spustit"
+assistant.approval.runsOn.agentHint: "Připojené soubory mohou být ovlivněny."
+assistant.approval.runsOn.device: "Běží na vašem počítači"
+assistant.approval.runsOn.deviceHint: "Přes tuto aplikaci, mimo počítač nebo sandbox, kde běží agent. Schvalte jen to, co chcete na tomto počítači udělat."
+assistant.approval.runsOn.docker: "Běží v Docker kontejneru agenta"
+assistant.approval.runsOn.other: "Běží v prostředí agenta {0}"
+assistant.approval.runsOn.sandbox: "Běží v cloudovém sandboxu agenta"
+assistant.approval.runsOn.ssh: "Běží na SSH hostiteli agenta"
 assistant.approval.sendFailed: "Odpověď se nepodařilo odeslat"
 assistant.approval.timedOutSystemLine: "Vypršel časový limit schválení — příkaz nebyl spuštěn. Požádejte Hermes o nový pokus nebo zvyšte limit v Nastavení → Bezpečnost → Časový limit schválení."
 assistant.catalogInstall.advanced: "Pokročilé"
@@ -225,6 +271,7 @@ assistant.themePicker.noPick: "Nevybráno"
 assistant.themePicker.themeAccent: "Výchozí motiv"
 assistant.thread.attachingFile: "Připojování…"
 assistant.thread.branchNewChat: "Odvětvit do nového chatu"
+assistant.thread.cancelReply: "Zrušit odpověď"
 assistant.thread.contentRefusedNotice: "Tuto zprávu odmítl bezpečnostní filtr modelu — zkuste jiný dotaz."
 assistant.thread.continuingWithModel: 'Pokračuje se s {0}'
 assistant.thread.copy: "Kopírovat"
@@ -349,7 +396,10 @@ assistant.thread.errorOpenLogsFailed: "Nelze otevřít složku záznamů"
 assistant.thread.errorOpenModelSettings: "Otevřít nastavení modelů"
 assistant.thread.errorOpenProviderSettings: "Otevřít nastavení {0}"
 assistant.thread.errorOpenSetupGuide: "Otevřít návod k nastavení"
+assistant.thread.errorRateLimitQuotaResetBody: "Limit využití {0} se obnovil. Zkuste to odeslat znovu."
+assistant.thread.errorRateLimitQuotaTitle: "Dosažen limit využití {0}"
 assistant.thread.errorRateLimitResetBody: "Dosáhli jste limitu {0}. Obnoví se {1}."
+assistant.thread.errorResolvedNote: "{0} · Vyřešeno, pozdější odpověď prošla."
 assistant.thread.errorRetry: "Zkusit znovu"
 assistant.thread.errorRetryAtResetShort: "Zkusit znovu {0}"
 assistant.thread.errorRetryScheduled: "Další pokus v {0} — za {1}"
@@ -384,6 +434,10 @@ assistant.thread.readAloud: "Přečíst nahlas"
 assistant.thread.readAloudFailed: "Předčítání se nezdařilo"
 assistant.thread.readAloudFullResponseHint: "Shift+klik: přečíst celou odpověď"
 assistant.thread.refresh: "Obnovit"
+assistant.thread.reply: "Odpovědět"
+assistant.thread.replyTargetAgent: "Hermes"
+assistant.thread.replyTargetUser: "Vy"
+assistant.thread.replyingTo: "Odpověď pro {0}"
 assistant.thread.responseContinuing: "Pokračuje…"
 assistant.thread.responseStopped: "Odpověď zastavena"
 assistant.thread.restoreBody: "Vše za tímto zadáním se z konverzace odstraní a zadání se od tohoto místa spustí znovu."
@@ -558,6 +612,14 @@ boot.causes.installMissing: "Část instalace Hermesu chybí. Obnovte ji volbou 
 boot.causes.permission: "Hermes nemohl zapisovat do své datové složky (problém s oprávněním)."
 boot.causes.portInUse: "Síťový port potřebný pro Hermes používá jiný program."
 boot.causes.timedOut: "Služba Hermesu na pozadí neodpověděla včas."
+boot.crashNotice.getHelp: "Získat pomoc"
+boot.crashNotice.killedHint: "„killed“ znamená, že okno ukončilo něco mimo něj – často systém, který uvolňoval paměť, ale může jít i o jiný program."
+boot.crashNotice.nextSteps: "Pokud se to stane znovu, otevřete protokoly nebo v terminálu spusťte hermes debug share --local. Zprávu si projděte a před sdílením s podporou z ní odstraňte soukromé údaje. Toto oznámení nic neodesílá."
+boot.crashNotice.openLogs: "Otevřít protokoly"
+boot.crashNotice.rendererMessage: "Okno se nečekaně zastavilo (Chromium nahlásilo: {0}) a Hermes ho znovu načetl. Chaty uložené předtím zůstávají."
+boot.crashNotice.rendererTitle: "Hermes znovu načetl okno"
+boot.crashNotice.uncleanMessage: "Hermes naposledy skončil bez normálního ukončení – například spadl, byl vynuceně ukončen, systém ho ukončil kvůli nedostatku paměti nebo se vypnul počítač. Chaty uložené předtím zůstávají; odpověď, která ještě běžela, může být neúplná."
+boot.crashNotice.uncleanTitle: "Hermes se naposledy neukončil normálně"
 boot.desktopBootFailedWithMessage: "Spuštění Desktopu se nezdařilo: {0}"
 boot.errors.backendStopped: "Hermes přestal pracovat na pozadí"
 boot.errors.backgroundExited: "Služba zajišťující vaše chaty se neočekávaně ukončila. Restartujte ji a pokračujte — vaše chaty i nastavení jsou v bezpečí."
@@ -1192,19 +1254,30 @@ composer.unmuteMic: "Zapnout mikrofon"
 composer.url: "URL…"
 composer.urlHintPre: "Zahrňte celý URL, např. "
 composer.urlPlaceholder: "https://example.com/post"
+composer.useSuggestion: "Použít návrh"
 composer.voiceAccessAddKey: "Přidat API klíč"
 composer.voiceAccessApiKeyOnly: "Pouze API klíč {0}"
 composer.voiceAccessAuto: "Nejdřív předplatné, potom API klíč"
+composer.voiceAccessAutoNous: "Nejdřív předplatné, potom API klíč, potom Nous"
 composer.voiceAccessDescription: "Živé hlasy běží na vašem přihlášení k předplatnému, nebo na vašem vlastním API klíči. Když máte obojí, jde předplatné první a API klíč převezme štafetu, až se vyčerpá hlasový limit tarifu."
 composer.voiceAccessKeyAdded: "{0} API klíč: přidán"
 composer.voiceAccessKeyMissing: "{0} API klíč: nepřidán"
 composer.voiceAccessNextApiKey: "Příští volání: váš API klíč {0} (účtováno po minutách)"
+composer.voiceAccessNextChain: "Příští volání: {0}, každé se použije, když to předchozí nemůže přijmout"
 composer.voiceAccessNextNone: "Příští volání: zatím není k dispozici."
+composer.voiceAccessNextNous: "Příští volání: vaše Nous kredity (účtováno po sekundách)"
 composer.voiceAccessNextPinned: "Příští volání: s touto volbou není k dispozici. Přihlaste se, nebo vyberte jinou možnost výše."
+composer.voiceAccessNextSubscription: "Příští volání: váš tarif {0}"
 composer.voiceAccessNoSubscription: "{0} nepodporuje přihlášení: běží na vašem API klíči {1}."
 composer.voiceAccessNotSignedIn: "Přihlášení {0}: nepřipojeno"
+composer.voiceAccessNousOnly: "Pouze Nous kredity"
+composer.voiceAccessNousRefresh: "Nous kredity: vaše přihlášení k Nous se obnoví při startu volání"
 composer.voiceAccessSignedIn: "Přihlášení {0}: připojeno"
+composer.voiceAccessStepApiKey: "váš API klíč {0}"
+composer.voiceAccessStepNous: "vaše Nous kredity"
+composer.voiceAccessStepPlan: "váš tarif {0}"
 composer.voiceAccessSubscriptionOnly: "Pouze předplatné"
+composer.voiceAccessThen: "{0}, pak {1}"
 composer.voiceAccessUse: "{0} běží na"
 composer.voiceControls: "Hlas"
 composer.voiceConversationEnded: 'Hlasová konverzace skončila'
@@ -1241,6 +1314,15 @@ composer.wakeWordPausedVoice: "Aktivační fráze: „{0}“ — pozastaveno bě
 composer.wakeWordPhraseTaken: "Fráze „{0}“ je nastavena i pro {1}; otevírá {2}"
 composer.wakeWordUnspellable: "Model aktivačního slova nerozpozná {0}; zvolte frázi z běžných písmen"
 composer.willSendTo: "Odešle se do {0}"
+composer.workerCheckAgain: "Zkontrolovat znovu"
+composer.workerCheckFailed: "Předchozí běh se nepodařilo zkontrolovat. Tento chat je stále pozastavený."
+composer.workerChecking: "Kontroluji předchozí běh"
+composer.workerInspect: "Prohlédnout průběh"
+composer.workerLeavePaused: "Nechat pozastavené"
+composer.workerNoProgress: "Zatím není uložený žádný průběh."
+composer.workerPaused: "Chat pozastaven. Předchozí běh může stále běžet."
+composer.workerReadFailed: "Uložený průběh se nepodařilo přečíst."
+composer.workerStillPaused: "Stále pozastaveno. Předchozí běh může stále běžet."
 connectorOffer.body: "Přihlaste se zdarma účtem Nous a aplikace, které jste připojili (třeba Gmail nebo Slack), zůstanou u vašeho účtu."
 connectorOffer.heading: "Ponechte si připojené aplikace"
 connectors.authorizedToolsUnavailable: "Autorizováno. Nástroje nejsou dostupné."
@@ -1649,6 +1731,7 @@ desktop.branchNeedsChat: "Před odvětvením zahajte nebo obnovte chat."
 desktop.branchNoText: "Tato zpráva neobsahuje text, ze kterého by bylo možné vytvořit větev."
 desktop.branchStopCurrent: "Před odvětvením tohoto chatu zastavte aktuální tah."
 desktop.branchTitle: "Koncept: Větev č. {0}"
+desktop.chatUpdatesPaused: "Aktualizace i odesílání pozastaveny"
 desktop.clipboard: "Schránka"
 desktop.clipboardPasteFailed: "Vložení ze schránky se nezdařilo"
 desktop.createSessionFailed: "Nelze vytvořit novou relaci"
@@ -1717,14 +1800,16 @@ desktop.sessionExported: "Relace byla exportována"
 desktop.sessionOpenFailed: 'Tuto relaci nelze otevřít'
 desktop.sessionOwnerConflictBody: 'Jiný chat se stejným ID je už otevřený. Nejprve ho zavřete, nebo tento chat otevřete v novém okně.'
 desktop.sessionOwnerConflictTitle: 'Tento chat nelze otevřít'
+desktop.sessionReconnectFailed: "K této relaci se nepodařilo znovu připojit"
 desktop.sessionUnavailable: "Relace není dostupná"
 desktop.setProfileFailed: "Nastavení profilu se nezdařilo"
 desktop.skillCommandsAvailable: "Dostupné příkazy dovedností: {0}."
 desktop.slashCommandIgnoredBody: "Příkazy se lomítkem nelze kombinovat s přílohami. Odeberte přílohu nebo příkaz odešlete samostatně."
 desktop.slashCommandIgnoredTitle: "Příkaz neodeslán"
-desktop.steerAttachmentsIgnoredBody: 'Nasměrování nemůže přenášet přílohy; použijte /queue nebo je odešlete po tomto tahu.'
 desktop.stopFailed: "Zastavení se nezdařilo"
+desktop.stopHoldNotStored: "Zastaveno, ale pozastavení fronty se nepodařilo uložit: restart Hermesu by odeslal zprávy ve frontě."
 desktop.stopRetry: 'Zkusit znovu'
+desktop.sttCheckFailed: "Nepodařilo se ověřit, jestli je přepis řeči na text pro tohoto agenta zapnutý. Zkuste to znovu."
 desktop.sttDisabled: "Převod řeči na text je v nastavení vypnutý."
 desktop.unarchiveFailed: "Zrušení archivace se nezdařilo"
 desktop.unknownProfile: "Neznámý profil"
@@ -2077,6 +2162,7 @@ keybinds.actions.session.slot.7: "Přepnout na nedávnou relaci 7"
 keybinds.actions.session.slot.8: "Přepnout na nedávnou relaci 8"
 keybinds.actions.session.slot.9: "Přepnout na nedávnou relaci 9"
 keybinds.actions.session.togglePin: "Připnout nebo odepnout aktuální relaci"
+keybinds.actions.session.undoArchive: "Vrátit archivaci"
 keybinds.actions.view.closeTab: "Zavřít kartu"
 keybinds.actions.view.closeTerminal: "Zavřít terminál"
 keybinds.actions.view.cycleSidebarGrouping: "Přepnout seskupení relací"
@@ -2428,6 +2514,7 @@ notifications.actions.openGateways: "Otevřít Brány"
 notifications.actions.openKeys: "Otevřít Klíče"
 notifications.actions.openMaintenance: "Otevřít Údržbu"
 notifications.actions.restartHermes: "Restartovat Hermes"
+notifications.actions.undoArchive: "Zpět"
 notifications.backendOutOfDateMessage: "Backend Hermes je starší než toto sestavení Desktopu a nemusí fungovat správně. Aktualizujte jej na odpovídající verzi."
 notifications.backendOutOfDateTitle: "Backend není aktuální"
 notifications.clearAll: "Vymazat vše"
@@ -2444,6 +2531,12 @@ notifications.errors.diskFull: "Disk je plný. Uvolněte místo a zkuste to znov
 notifications.errors.elevenLabsNeedsKey: "Hlasový vstup vyžaduje klíč ElevenLabs. Přidejte jej v Nastavení → Klíče."
 notifications.errors.elevenLabsRejectedKey: "ElevenLabs váš API klíč nepřijal. Aktualizujte jej v Nastavení → Klíče a zkuste to znovu."
 notifications.errors.gatewayAuthFailed: "Tento Hermes už vaše uložené přihlášení nepřijímá. Otevřete Brány a přihlaste se znovu (nebo vložte nový přístupový token), potom akci zopakujte."
+notifications.errors.gatewayConnectionChanged: "Hermes se znovu připojil, zatímco toto běželo. Zkuste to znovu."
+notifications.errors.gatewayDisconnected: "Spojení s Hermesem se ztratilo. Znovu se připojí sám; zkuste to za chvíli."
+notifications.errors.gatewayNoReply: "Hermes odpovídá příliš dlouho. Může být zaneprázdněný; zkuste to za chvíli."
+notifications.errors.gatewayNotConnected: "Hermes ještě není připojený. Zkuste to za chvíli."
+notifications.errors.gatewayRestarting: "Hermes se restartuje. Zkuste to za chvíli."
+notifications.errors.gatewayUnreachable: "Na Hermese se nelze dovolat. Ověřte, že běží, a zkuste to znovu."
 notifications.errors.methodNotAllowed: "Služba Hermesu na pozadí není synchronizovaná s aplikací, pravděpodobně po aktualizaci. Pro nápravu ji restartujte."
 notifications.errors.microphonePermission: "Přístup k mikrofonu byl zamítnut."
 notifications.errors.noSttProvider: "Pro tohoto agenta není připraven žádný poskytovatel převodu řeči na text. Vyberte ho v Nastavení → Hlas."
@@ -2692,6 +2785,31 @@ preview.popIn: "Přesunout dovnitř"
 preview.popOut: "Přesunout ven"
 preview.previewAnyway: "Přesto zobrazit náhled"
 preview.renderedPreview: "NÁHLED"
+preview.reportExport.button: "Exportovat"
+preview.reportExport.checking: "Zjišťuji, co tento počítač umí exportovat…"
+preview.reportExport.doneMessage: "{0} v {1}"
+preview.reportExport.doneTitle: "Zpráva exportována"
+preview.reportExport.exporting: "Exportuji…"
+preview.reportExport.failedTitle: "Export selhal"
+preview.reportExport.formats.docx: "Word (.docx)"
+preview.reportExport.formats.md: "Markdown (.md)"
+preview.reportExport.formats.pdf: "PDF (.pdf)"
+preview.reportExport.openCopy: "Otevřít kopii"
+preview.reportExport.openPdf: "Otevřít PDF"
+preview.reportExport.preflightFailed: "Nepodařilo se ověřit, které formáty jsou dostupné"
+preview.reportExport.reasons.documents_env_missing: "Potřebuje prostředí documents. Požádejte Hermese, aby ho nastavil."
+preview.reportExport.reasons.libreoffice_missing: "LibreOffice není nainstalovaný"
+preview.reportExport.reasons.needs_word: "Potřebuje export do Wordu, který není dostupný"
+preview.reportExport.reasons.not_written: "Export tento formát nevytvořil"
+preview.reportExport.reasons.python_docx_missing: "python-docx není nainstalovaný"
+preview.reportExport.reasons.remote_workspace: "Tento soubor je na SSH workspace; export běží na počítači, kde běží Hermes"
+preview.reportExport.showInFolder: "Zobrazit ve složce"
+preview.reportExport.skipped: "Neexportováno: {0}"
+preview.reportExport.snapshotNote: "Exportuje text zobrazený zde do složky vedle souboru."
+preview.reportExport.tip: "Exportovat tuto zprávu jako Markdown, Word nebo PDF"
+preview.reportExport.title: "Exportovat tuto verzi"
+preview.reportExport.unsupported: "Tento backend neumí exportovat zprávy. Aktualizujte Hermese, aby to šlo."
+preview.reportExport.unverified: "Odkazy nebo citace se nezachovaly v: {0}"
 preview.saveFailed: "Uložení se nezdařilo: {0}"
 preview.saveScopeChanged: "Chcete-li tento koncept uložit, přepněte se zpět na původní připojení a profil."
 preview.source: "ZDROJ"
@@ -3276,15 +3394,16 @@ redesign.appearanceAdvanced.vibeHearts.0: 'Vibe srdíčka'
 redesign.appearanceAdvanced.vibeHearts.1: 'Plovoucí srdíčka, když poděkujete.'
 redesign.appearanceAdvanced.welcome.0: 'Uvítací obrazovka'
 redesign.appearanceAdvanced.welcome.1: 'Logo a úvodní výzva v prázdném chatu.'
-redesign.appearanceOverview.advancedDescription: 'Motivy, měřítko, písma, detaily chatu a rozvržení okna'
 redesign.appearanceOverview.artwork: 'Grafika na pozadí'
 redesign.appearanceOverview.artworkDescription: 'Vybarví pozadí za aplikací uměleckým motivem. Vypnuto ponechá prosté pozadí s jeho zrnem.'
+redesign.appearanceOverview.artworkDisabledNote: "Grafika na pozadí je dostupná jen ve výchozím motivu Portal."
 redesign.appearanceOverview.defaultBadge: 'Výchozí'
 redesign.appearanceOverview.intro: 'Zvolte, jak má Hermes vypadat. Základy najdete níže, vše ostatní v Rozšířeném.'
 redesign.appearanceOverview.languageDescription: 'Jazyk rozhraní. Chaty zůstávají v jazyce, ve kterém píšete.'
 redesign.appearanceOverview.reading: 'Čtení a zobrazení'
 redesign.appearanceOverview.size: 'Velikost textu'
 redesign.appearanceOverview.sizeDescription: 'Mění velikost textu chatu a vstupního pole.'
+redesign.appearanceOverview.switchToPortal: "Přepnout na Portal"
 redesign.appearanceOverview.tips: 'Tipy a prohlídky'
 redesign.appearanceOverview.tipsDescription: 'Občasné nápovědy, když se učíte s aplikací. Vypne se po 30 dnech.'
 redesign.appearanceTheme.accent.0: 'Akcent'
@@ -3431,10 +3550,16 @@ redesign.connections.categories.travel-fitness.name: 'Cestování a fitness'
 redesign.connections.categories.travel-fitness.subtitle: 'Plánujte cesty a sledujte svůj trénink.'
 redesign.connections.categories.work-productivity.name: 'Práce a produktivita'
 redesign.connections.categories.work-productivity.subtitle: 'Dokumenty, projekty, schůzky a aplikace, v nichž váš tým žije.'
+redesign.connections.disconnect.accounts: "Účty, které přestanou fungovat: {0}."
 redesign.connections.disconnect.body: 'Každý agent ztratí přístup k {0}. Připojit můžete kdykoli znovu.'
 redesign.connections.disconnect.cancel: 'Zrušit'
+redesign.connections.disconnect.changed: "Účty se od otevření změnily. Zkontrolujte seznam a potvrďte znovu."
+redesign.connections.disconnect.chooseOne: "Místo toho odebrat jen jeden účet"
 redesign.connections.disconnect.confirm: 'Odpojit'
+redesign.connections.disconnect.keeps: "Odpojení v Hermesu nic nesmaže: chaty a soubory, které {0} už používaly, zůstanou, dokud je nesmažete. Aby {0} Hermese už neuváděl, zkontrolujte nastavení zabezpečení svého účtu {0}."
+redesign.connections.disconnect.loading: "Načítám účty, které toto odpojení odhlásí…"
 redesign.connections.disconnect.title: 'Odpojit {0}?'
+redesign.connections.disconnect.unavailable: "Účty {0} se nepodařilo načíst, takže se nic neodpojilo."
 redesign.connections.errors.connectBody: 'Zkontrolujte, že jste přihlášení dokončili, a zkuste to znovu.'
 redesign.connections.errors.connectTitle: 'Nepodařilo se připojit {0}'
 redesign.connections.errors.dismiss: 'Zavřít'
@@ -3510,6 +3635,7 @@ redesign.connections.sheet.facetDescriptions.write: 'Vytváření a úpravy'
 redesign.connections.sheet.finishSignIn: 'Dokončit přihlášení'
 redesign.connections.sheet.finishSignInBody: 'Schvalte přístup na stránce {0} v prohlížeči a vraťte se sem.'
 redesign.connections.sheet.notConnected: 'Nepřipojeno'
+redesign.connections.sheet.numberedAccount: "{0} ({1})"
 redesign.connections.sheet.permissionsTooltip: '{0} určuje, zda je každý nástroj pro čtení, zápis, nebo ničivý. Vy volíte, které budou zapnuté.'
 redesign.connections.sheet.previewAll: 'Náhled všech ({0})'
 redesign.connections.sheet.removeAccountBody: 'Agenti už nemohou používat tento účet {0}. Ostatní účty zůstanou připojené.'
@@ -3638,6 +3764,13 @@ redesign.discovery.classicNames.gateways: 'Brány'
 redesign.discovery.classicNames.profiles: 'Profily'
 redesign.discovery.classicNames.sessions: 'Relace'
 redesign.discovery.formerlyLine: 'Dříve {0}'
+redesign.discovery.mobileApp.action: "Získat aplikaci"
+redesign.discovery.mobileApp.cloudAction: "Přenést agenty do Hermes Cloud"
+redesign.discovery.mobileApp.cloudDescription: "Chatujte s agenty z telefonu. Váš tarif zahrnuje Hermes Cloud: přeneste tam agenty a budou pořád běžet, připraveni v aplikaci."
+redesign.discovery.mobileApp.description: "Chatujte s agenty z telefonu, na iOS i Androidu."
+redesign.discovery.mobileApp.qrCaption: "Naskenujte v telefonu a stáhněte"
+redesign.discovery.mobileApp.qrLabel: "QR kód ke stažení mobilní aplikace Hermes"
+redesign.discovery.mobileApp.title: "Mobilní aplikace Hermes je tady!"
 redesign.discovery.newVersion.description: 'Načte se, když začnete nový chat. Nic, co právě děláte, se neztratí.'
 redesign.discovery.newVersion.eyebrow: 'Aktualizace je připravena'
 redesign.discovery.newVersion.later: 'Později'
@@ -3662,14 +3795,18 @@ redesign.discovery.renameSplash.subtitle: 'Nové názvy, známé pojmy. Vyberte 
 redesign.discovery.renameSplash.title: 'Hermes má nový vzhled'
 redesign.discovery.routineResult.action: 'Otevřít'
 redesign.discovery.routineResult.description: '{0} · dokončeno {1}'
-redesign.discovery.tray.dismiss: 'Zavřít'
+redesign.discovery.tray.appUpdates: "Aktualizace aplikace"
+redesign.discovery.tray.closeTray: "Zavřít lištu"
+redesign.discovery.tray.dismissNamed: "Zavřít oznámení: {0}"
+redesign.discovery.tray.dismissNotification: "Zavřít oznámení"
 redesign.discovery.tray.empty: 'Teď nic nového.'
-redesign.discovery.tray.footnote: 'Aktualizace zůstanou tady, dokud je neodstraníte.'
-redesign.discovery.tray.heading: 'Oznámení a aktualizace'
+redesign.discovery.tray.fromHermes: "Od Hermese"
 redesign.discovery.tray.markAllRead: 'Označit vše jako přečtené'
-redesign.discovery.tray.newBadge: 'Nové'
+redesign.discovery.tray.notifications: "{0} oznámení"
 redesign.discovery.tray.openIntroduction: 'Otevřít představení'
+redesign.discovery.tray.opensInNewTab: "otevře se v nové kartě"
 redesign.discovery.tray.title: 'Oznámení'
+redesign.discovery.tray.unread: "Nepřečtené"
 redesign.discovery.tray.unseen: 'Něco nového'
 redesign.discovery.updateItem.action: 'Aktualizovat'
 redesign.discovery.updateItem.description: 'Nainstalujte, až budete chtít'
@@ -3949,7 +4086,6 @@ redesign.routines.actions.runRoutine: 'Spustit naplánovanou úlohu'
 redesign.routines.actions.undo: 'Zpět'
 redesign.routines.actions.view: 'Zobrazit'
 redesign.routines.actions.viewError: 'Zobrazit chybu'
-redesign.routines.advanced: 'Pokročilé'
 redesign.routines.agent: 'Agent'
 redesign.routines.agentChat: 'Chat s {0}'
 redesign.routines.agentLocked: 'Agenta už po vytvoření naplánované úlohy nelze změnit.'
@@ -4024,6 +4160,8 @@ redesign.routines.nothingSelected: 'Nic vybráno? Výsledky se stejně ukládaj�
 redesign.routines.onDay: 'v den'
 redesign.routines.openRoutines: 'Otevřít naplánované úlohy'
 redesign.routines.optional: '(nepovinné)'
+redesign.routines.pauseUnconfirmed: "Pozastavené uložení se nepodařilo potvrdit. Než něco změníte, zkontrolujte Rutiny."
+redesign.routines.pausedTargetChanged: "Pro opakování tohoto uložení se vraťte na původní počítač."
 redesign.routines.rememberHint: 'Každý běh vidí, co nahlásil předchozí běh. Může pokračovat tam, kde skončil.'
 redesign.routines.rememberLastRun: 'Pamatovat si poslední běh'
 redesign.routines.routineId: 'ID naplánované úlohy'
@@ -4042,7 +4180,10 @@ redesign.routines.runningNow: 'Právě běží'
 redesign.routines.runs: 'Historie běhů'
 redesign.routines.runsOnce: 'Běží jednou: {0}'
 redesign.routines.runsUnit: 'běhů'
+redesign.routines.savePaused: "Uložení pozastaveno"
+redesign.routines.savePausedHint: "Vytvořit ho bez spuštění a pak zkontrolovat, než se poprvé spustí"
 redesign.routines.saveRoutine: 'Uložit a aktualizovat naplánovanou úlohu'
+redesign.routines.savedPaused: "Pozastaveno, dokud ho neobnovíte"
 redesign.routines.schedule.custom: 'Podle vlastního rozvrhu'
 redesign.routines.schedule.daily: 'Každý den v {0}'
 redesign.routines.schedule.hourly: 'Každou hodinu'
@@ -4149,8 +4290,6 @@ redesign.settingsPages.intro.about: 'Údaje o verzi této aplikace a vašich str
 redesign.settingsPages.intro.account: 'Váš účet Nous: tarif, kredity a platba. Stejný na každém zařízení, kde se přihlásíte.'
 redesign.settingsPages.intro.gateways: 'Kde běží vaši agenti a na které stroje se Hermes dostane. Agenti se zjišťují ze strojů, které připojíte.'
 redesign.settingsPages.intro.sessions: 'Historie chatů a kde začínají nové chaty, napříč všemi agenty.'
-redesign.settingsPages.keybinds.all: 'Všechny zkratky'
-redesign.settingsPages.keybinds.allDesc: 'Úplný seznam klávesových zkratek, který lze upravovat.'
 redesign.settingsPages.keybinds.bindings: 'Klávesové zkratky'
 redesign.settingsPages.keybinds.reset: 'Obnovit výchozí zkratky'
 redesign.settingsPages.messaging.addChannel: 'Přidat kanál'
@@ -4200,9 +4339,11 @@ redesign.voiceKinds.menuChat: "Volání použijí hlasový chat (ne živý hlas)
 redesign.voiceKinds.menuLive: "Volání použijí živý hlas ({0})"
 redesign.voiceKinds.menuLiveHint: "Živý hlas vyžaduje přihlášení k ChatGPT nebo klíč API OpenAI, xAI či Gemini"
 redesign.voiceKinds.needsKey: "Vyžaduje klíč API: {0}"
+redesign.voiceKinds.needsNousOrSignInOrKey: "Potřebuje: přihlášení Nous, přihlášení {0} nebo API klíč {1}"
 redesign.voiceKinds.needsSignInOrKey: "Vyžaduje přihlášení k {0} nebo klíč API {1}"
 redesign.voiceKinds.notReady: "Není nastaveno"
 redesign.voiceKinds.ready: "Připraveno"
+redesign.voiceKinds.readyNous: "Připraveno: přihlášeni k Nous"
 remoteDisplayBanner.message: "Je aktivní softwarové vykreslování, protože bylo rozpoznáno vzdálené zobrazení ({0}). Hardwarová akcelerace GPU je vypnutá, aby nedocházelo k blikání."
 rightSidebar.addToChat: "Přidat do chatu"
 rightSidebar.aria: "Pravá boční lišta"
@@ -4355,8 +4496,12 @@ settings.appearance.chatTextScaleDesc: "Mění velikost textu konverzace a edito
 settings.appearance.chatTextScaleTitle: "Velikost textu chatu"
 settings.appearance.colorMode: "Barevný režim"
 settings.appearance.colorModeDesc: "Vyberte pevný režim, nebo nechte Hermes řídit se nastavením systému."
+settings.appearance.composerAutopredictDesc: "Zobrazovat během psaní vložené návrhy doplnění (šedý text) z minulých promptů a návrhy další zprávy."
+settings.appearance.composerAutopredictTitle: "Návrhy v editoru"
 settings.appearance.composerPopoutDesc: "Povolit vytažení editoru zprávy z doku. Když je tato možnost vypnutá, editor zůstane ukotvený dole."
 settings.appearance.composerPopoutTitle: "Plovoucí editor zprávy"
+settings.appearance.edgeHoverRevealDesc: "Když kurzorem narazíte na okraj okna, vysune se skrytý postranní panel nebo panel souborů. Vypnuto je nechá zavřené, dokud nepoužijete jejich přepínač nebo zkratku."
+settings.appearance.edgeHoverRevealTitle: "Zobrazovat skryté panely při najetí na okraj okna"
 settings.appearance.embedsAlways: "Vždy"
 settings.appearance.embedsAsk: "Zeptat se"
 settings.appearance.embedsDesc: "Bohaté náhledy se načítají ze služeb třetích stran (YouTube, X, …). Volba Zeptat se zobrazí zástupný prvek, dokud každý náhled nepovolíte; Vždy je načte automaticky; Vypnuto ponechá obyčejné odkazy."
@@ -4481,7 +4626,10 @@ settings.appearance.userBubbleDesc: "Průhlednost vašich vlastních zpráv. Př
 settings.appearance.userBubbleTitle: "Bublina zprávy"
 settings.appearance.vibeHeartsDesc: "Plovoucí srdce se zobrazí, když poděkujete, napíšete „ily“, „good bot“ nebo odešlete srdce. Tato funkce je oddělená od reakcí na zprávy."
 settings.appearance.vibeHeartsTitle: "Plovoucí srdce"
-settings.backup.acknowledge: "Rozumím, že toto nahradí {0}"
+settings.backup.agentsTitle: "Agenti ke zkopírování"
+settings.backup.allowAccess: "Povolit přístup k vašim strojům Hermes Cloud"
+settings.backup.allowAccessHelp: "Jste přihlášeni k Nous Portal. Povolte tomuto Hermesu jednou otevřít vaše stroje Hermes Cloud a zobrazí se tady."
+settings.backup.allowAccessTitle: "Povolit přístup k vašim strojům Hermes Cloud"
 settings.backup.backup: "Zálohovat"
 settings.backup.backupCommand: "Zálohovat tohoto agenta"
 settings.backup.backupFailed: "Záloha se nedokončila"
@@ -4494,31 +4642,34 @@ settings.backup.botNote: "Zprávovací boti (Telegram, Discord…) se na {0} př
 settings.backup.botsOff: "Na {1} se přeneslo vypnuté: {0}. Až budete připraveni, přepněte je na stránce Zprávy: zde vypnout, tam zapnout."
 settings.backup.cancel: "Zrušit"
 settings.backup.chooseAgent: "Vyberte cloudového agenta k nahrazení"
-settings.backup.doneHelp: "{0} je nyní tento agent."
+settings.backup.collision: "{0} už má agenta jménem {1}. Zvolte pro tento nové jméno."
 settings.backup.doneTitle: "Přeneseno"
 settings.backup.down: "Offline"
+settings.backup.duplicateName: "Jiný agent na tomto místě už toto jméno dostane."
 settings.backup.errorTitle: "Přenos se zastavil"
 settings.backup.intro: "Uložte tohoto agenta do souboru nebo jej přeneste do cloudového agenta Hermes."
-settings.backup.keeps: 'ARR::["Přihlášení k Nous Portal","Její model a poskytovatel","Nástroje Hermes Cloud","Nastavení plánovače"]'
-settings.backup.keepsTitle: "Cloudový agent si zachová"
+settings.backup.invalidName: "Použijte malá písmena, číslice, - a _ (ne „default“)."
+settings.backup.machinesNotListed: "Vaše cloudové stroje ještě nebylo možné vypsat."
 settings.backup.newAgentHelp: "Vytvořte jej v portálu Nous a vraťte se sem."
 settings.backup.newAgentTitle: "Nový cloudový agent"
 settings.backup.noAgentsHelp: "Vytvořte jej v portálu Nous a vraťte se sem."
 settings.backup.noAgentsTitle: "Zatím žádní cloudoví agenti"
+settings.backup.notAdded: "Nepřidáno: {0}. {1}"
 settings.backup.openAgent: "Otevřít agenta"
 settings.backup.openPortal: "Otevřít portál"
 settings.backup.openProviders: "Otevřít poskytovatele"
 settings.backup.partialHelp: "{0} může být částečně nahrazen. Vrácení zpět jej vrátí do stavu před přenosem."
 settings.backup.pickOrg: "Vyberte tým"
+settings.backup.pitchTitle: "Proč přejít do Hermes Cloud?"
 settings.backup.provisioning: "Nastavování…"
-settings.backup.replace: "Nahradit {0}"
-settings.backup.replaces: 'ARR::["Paměť","Persona","Dovednosti","Konverzace","Plánované úlohy","Nastavení","API klíče a přihlášení"]'
-settings.backup.replacesTitle: "Nahrazeno na cloudovém agentovi"
+settings.backup.renameLabel: "Nové jméno pro {0}"
 settings.backup.retry: "Zkusit znovu"
 settings.backup.signIn: "Přihlásit se"
 settings.backup.signInHelp: "Použijte účet Nous, ke kterému vaši cloudoví agenti patří."
 settings.backup.signInTitle: "Přihlásit se do Hermes Cloud"
 settings.backup.signInWebappHelp: "Přihlaste se do portálu Nous v části Nastavení ▸ Poskytovatelé a vraťte se sem."
+settings.backup.signInsAgain: "Přihlaste se znovu na {0} k účtům {1}: přihlášení nikdy neopustí tento počítač."
+settings.backup.sourceChanged: "Zdrojová adresa se změnila nebo ji nebylo možné ověřit. Začněte znovu, aby se zdroj před přenosem potvrdil."
 settings.backup.startAgain: "Začít znovu"
 settings.backup.stepBackup: "Zálohování tohoto agenta"
 settings.backup.stepRestore: "Obnovování na {0}"
@@ -4528,7 +4679,6 @@ settings.backup.transferHelp: "Nahradí cloudového agenta Hermes tímto agentem
 settings.backup.transferTitle: "Přenést do Hermes Cloud"
 settings.backup.unavailableHere: 'Pro tohoto agenta není dostupné: jeho nastavení jsou ve vzdálené konfiguraci místo v souboru nastavení na jeho stroji a záloha i přenos kopírují právě tento soubor.'
 settings.backup.undo: "Vrátit zpět"
-settings.backup.undoNote: "Nejprve se pořídí záloha {0}, takže můžete vrátit zpět."
 settings.backup.undoing: "Vracení zpět…"
 settings.backup.undoneHelp: "{0} je zpět ve stavu, v jakém byl."
 settings.backup.undoneTitle: "Vráceno zpět"
@@ -4941,6 +5091,7 @@ settings.fieldDescriptions.voice.geminiLive.model: "Model Gemini Live s nativní
 settings.fieldDescriptions.voice.geminiLive.turnDetection: "Citlivost detekce řeči pro tahy Gemini Live."
 settings.fieldDescriptions.voice.geminiLive.voice: "Hlas pro režim Gemini Live."
 settings.fieldDescriptions.voice.gptLive.instructions: "Další věty pro personu živého hlasu (tón, tempo, jazyk). Hermes si ponechává vlastní systémový prompt."
+settings.fieldDescriptions.voice.gptLive.model: "Živý hlasový model OpenAI. Ponechte prázdné pro použití gpt-live-1.2 na Nous kreditech a gpt-live-1.1 na API klíči OpenAI; přihlášení ChatGPT vždy použije svůj vlastní model. gpt-live-1 je zastaralý."
 settings.fieldDescriptions.voice.gptLive.voice: "Hlas pro režim GPT-Live. Vlastní ID hlasů jsou akceptována."
 settings.fieldDescriptions.voice.greeting: "Živý hlas po připojení volání krátce pozdraví („Ahoj, co pro vás mohu udělat?“)."
 settings.fieldDescriptions.voice.grokLive.instructions: "Další věty pro osobnost hlasu Grok Voice (tón, tempo, jazyk). Hermes si nechává svůj vlastní systémový prompt."
@@ -5064,6 +5215,7 @@ settings.fieldLabels.voice.geminiLive.model: "Model Gemini Live"
 settings.fieldLabels.voice.geminiLive.turnDetection: "Detekce tahů Gemini Live"
 settings.fieldLabels.voice.geminiLive.voice: "Hlas Gemini Live"
 settings.fieldLabels.voice.gptLive.instructions: "Persona GPT-Live"
+settings.fieldLabels.voice.gptLive.model: "Model GPT-Live"
 settings.fieldLabels.voice.gptLive.voice: "Hlas GPT-Live"
 settings.fieldLabels.voice.greeting: "Pozdravit při připojení"
 settings.fieldLabels.voice.grokLive.instructions: "Osobnost Grok Voice"
@@ -5167,6 +5319,7 @@ settings.gateway.sshKeyTitle: "Soubor identity"
 settings.gateway.sshPortDesc: "Prázdné pole použije port 22 nebo port ze souboru ~/.ssh/config."
 settings.gateway.sshPortTitle: "Port"
 settings.gateway.sshReachable: "Dostupné: {0} ({1}) — Hermes nalezen"
+settings.gateway.sshRetryPaused: "Opakování pozastaveno na {0} s."
 settings.gateway.sshTestConnection: "Otestovat SSH"
 settings.gateway.sshTitle: "Připojení přes SSH"
 settings.gateway.sshTrustHint: "První předložený klíč hostitele bude označen jako důvěryhodný a uložen; jeho pozdější změna připojení zablokuje."
@@ -5185,6 +5338,7 @@ settings.gateway.userDevice.computerUseOn: 'Ovládání počítače je dostupné
 settings.gateway.userDevice.description: 'Nechte vzdálené agenty a agenty Cloud spouštět příkazy, upravovat soubory a používat aplikace na tomto počítači. Schvalování příkazů stále platí.'
 settings.gateway.userDevice.failed: 'Nastavení se nepodařilo změnit'
 settings.gateway.userDevice.noGitBash: 'Ke spouštění příkazů zde je potřeba Git for Windows. Nainstalujte jej z git-scm.com a poté restartujte Hermes.'
+settings.gateway.userDevice.notAsked: "Zatím nezeptáno: Hermes se zeptá, až tento agent poprvé sáhne na tento počítač."
 settings.gateway.userDevice.overviewDescription: "Spouštět příkazy, upravovat soubory a používat aplikace na tomto počítači"
 settings.gateway.userDevice.section: 'Tento počítač'
 settings.gateway.userDevice.status: '{0} \xB7 {1}'
@@ -5655,6 +5809,8 @@ settings.notifications.browserPermission.title: "Upozornění prohlížeče"
 settings.notifications.completionSoundDesc: "Přehraje se po dokončení tahu agenta. Zde vyberte předvolbu a přehrajte si náhled."
 settings.notifications.completionSoundPreview: "Náhled"
 settings.notifications.completionSoundTitle: "Zvuk dokončení"
+settings.notifications.completionSoundVolumeDesc: "Nastaví, jak hlasitě se přehraje zvuk na konci tahu."
+settings.notifications.completionSoundVolumeTitle: "Hlasitost zvuku dokončení"
 settings.notifications.enableAll: "Povolit oznámení"
 settings.notifications.enableAllDesc: "Vypnutím ztišíte všechna níže uvedená oznámení."
 settings.notifications.focusedHint: "Upozornění na dokončení se zobrazí pouze tehdy, když je Hermes na pozadí."
@@ -5813,12 +5969,34 @@ settings.providers.searchKeys: "Hledat poskytovatele…"
 settings.providers.signOutConfirm: 'Ostatní zařízení přihlášená k tomuto účtu zůstanou připojená.'
 settings.providers.signOutLocal: 'Odhlásit na tomto zařízení'
 settings.quickEntry.active: "Zkratka je aktivní."
+settings.quickEntry.ask: "Zeptat se Hermese…"
+settings.quickEntry.attachWindow: "Okno…"
+settings.quickEntry.captureExpired: "Tento snímek okna vypršel."
+settings.quickEntry.currentChat: "Aktuální chat"
+settings.quickEntry.disconnected: "Nepřipojeno – otevřete Hermese, aby se znovu připojil"
 settings.quickEntry.enabledDesc: "Otevře odkudkoli malý editor zprávy pomocí globální zkratky, abyste mohli zprávu odeslat bez otevírání Hermes."
 settings.quickEntry.enabledTitle: "Rychlý vstup"
 settings.quickEntry.invalidShortcut: "Zkratka není platná. Musí obsahovat alespoň jednu modifikační klávesu."
+settings.quickEntry.newSession: "Nový chat"
+settings.quickEntry.sendFailed: "Prompt se nepodařilo odeslat."
+settings.quickEntry.sendTo: "Odeslat do"
 settings.quickEntry.shortcutDesc: "Vyžaduje alespoň jednu modifikační klávesu, např. CommandOrControl+Shift+Space."
 settings.quickEntry.shortcutTitle: "Rychlá vstupní zkratka"
 settings.quickEntry.takenBy: "Tuto zkratku již používá jiná aplikace. Vyberte jinou."
+settings.quickEntry.targetSession: "Cílový chat"
+settings.quickEntry.unconfirmed: "Doručení nepotvrzeno. Než to pošlete znovu, zkontrolujte chat. Zavřete Esc."
+settings.quickEntry.windowCaptureFailed: "To okno je zavřené nebo se nepodařilo vyfotit. Nic se nepřipojilo."
+settings.quickEntry.windowExpired: "Seznam oken je zastaralý. Vyhledejte znovu."
+settings.quickEntry.windowListFailed: "Otevřená okna se nepodařilo vypsat."
+settings.quickEntry.windowNone: "Žádné otevřené okno neodpovídá."
+settings.quickEntry.windowOwnerUnavailable: "Hermes nedokáže ověřit, která aplikace tato okna vlastní. Zkuste okno jiné aplikace."
+settings.quickEntry.windowPermission: "Povolte Hermesu Nahrávání obrazovky, aby mohl vyfotit okno jiné aplikace."
+settings.quickEntry.windowReattach: "Obrázek okna se neodeslal. Připojte okno znovu, aby se přidal."
+settings.quickEntry.windowRemove: "Odebrat okno"
+settings.quickEntry.windowSearch: "Najít okno podle názvu"
+settings.quickEntry.windowX11FrameUnavailable: "Rámy oken X11 nelze ověřit. Použijte správce oken, který každému oknu dává vlastní rám, nebo posílejte jen text."
+settings.quickEntry.windowX11Unavailable: "Okna nelze vypsat. Ověřte, že běží X11 nebo XWayland a že jsou nainstalované xprop a xwininfo."
+settings.quickEntry.wrongChat: "Prompt mohl dojít do jiného chatu. Než ho pošlete znovu, zkontrolujte to."
 settings.resetConfirm: "Obnovit všechna nastavení Hermes na výchozí hodnoty?"
 settings.resetFailed: "Obnovení se nezdařilo"
 settings.resetToDefaults: "Obnovit výchozí nastavení"
@@ -6091,6 +6269,7 @@ settings.vault.deleteTitle: "Smazat tuto položku?"
 settings.vault.editAction: 'Upravit uloženou položku'
 settings.vault.editConfirm: 'Uložit změny'
 settings.vault.editDescription: 'Uložená tajemství se už nikdy nezobrazují. Nechte pole tajemství prázdné, pokud chcete zachovat uloženou hodnotu.'
+settings.vault.editOutdated: "Tato položka se změnila. Zavřete ji a otevřete znovu, ať upravíte nejnovější verzi."
 settings.vault.editTitle: 'Upravit uloženou položku'
 settings.vault.editUnsupported: 'Tato verze Hermesu zatím neumí upravovat uložené položky. Aktualizujte Hermes nebo položku smažte a znovu přidejte.'
 settings.vault.empty: "Zatím není nic uloženo"
@@ -6185,6 +6364,7 @@ shell.approvalMode.unreadDescription: "Tento agent teď není připojený, takž
 shell.gatewayMenu.address: 'Adresa'
 shell.gatewayMenu.checkAgain: 'Znovu ověřit'
 shell.gatewayMenu.checkingInference: "Kontrola inference"
+shell.gatewayMenu.cloudMachine: "Stroj Hermes Cloud"
 shell.gatewayMenu.collapseAgentsFor: 'Sbalit agenty pro {0}'
 shell.gatewayMenu.connected: "Připojeno"
 shell.gatewayMenu.connecting: "Připojování"
@@ -6240,6 +6420,9 @@ shell.modelMenu.poolUnknown: "Použití není k dispozici"
 shell.modelMenu.refreshModels: "Obnovit modely"
 shell.modelMenu.removeFavorite: "Odebrat z oblíbených"
 shell.modelMenu.search: "Vyhledávání modelů"
+shell.modelMenu.sessionExpired: "Relace vypršela"
+shell.modelMenu.sessionExpiredDetail: "Vaše relace vypršela. Obnovte ji připojením."
+shell.modelMenu.usageLastKnown: "zbývá {0} % (údaj {1})"
 shell.modelMenu.usageTip: "{0} se blíží limitu použití."
 shell.modelMenu.usageUnavailable: "Využití je dočasně nedostupné"
 shell.modelOptions.daybreak: "Daybreak"
@@ -6255,6 +6438,7 @@ shell.modelOptions.medium: "Střední"
 shell.modelOptions.minimal: "Minimální"
 shell.modelOptions.noOptions: "Žádné možnosti pro tento model"
 shell.modelOptions.options: "Možnosti"
+shell.modelOptions.persistent: "Trvalé"
 shell.modelOptions.sendsOnRoute: "na této trase odesílá úroveň {0}"
 shell.modelOptions.thinking: "Přemýšlím"
 shell.modelOptions.ultra: "Ultra"
@@ -6281,6 +6465,14 @@ shell.statusbar.connectionRemoteTooltip: "Vzdálené · {0}"
 shell.statusbar.connectionSsh: "SSH: {0}"
 shell.statusbar.connectionSshTooltip: "SSH · {0}"
 shell.statusbar.contextUsage: "Použití kontextu"
+shell.statusbar.contextUsagePanel.allowance.failed: "Využití se nepodařilo obnovit (další pokus {0})"
+shell.statusbar.contextUsagePanel.allowance.freshChat: "Sdílí ho každý chat na tomto tarifu. Nový chat uvolní kontext, ne limit tarifu."
+shell.statusbar.contextUsagePanel.allowance.lastRead: "Naposledy načteno {0}, není to živé."
+shell.statusbar.contextUsagePanel.allowance.resetsIn: "obnoví se za {0}"
+shell.statusbar.contextUsagePanel.allowance.throttled: "Čtení využití je omezené (další pokus {0})"
+shell.statusbar.contextUsagePanel.allowance.title: "Limit tarifu"
+shell.statusbar.contextUsagePanel.allowance.unavailable: "Využití teď není k dispozici"
+shell.statusbar.contextUsagePanel.allowance.used: "využito {0}"
 shell.statusbar.contextUsagePanel.categories.conversation: "Konverzace"
 shell.statusbar.contextUsagePanel.categories.mcp: "MCP"
 shell.statusbar.contextUsagePanel.categories.memory: "Paměť"
@@ -6469,10 +6661,14 @@ sidebar.projects.copyPath: "Kopírovat cestu"
 sidebar.projects.create: "Vytvořit"
 sidebar.projects.createDesc: "Pojmenujte pracovní prostor a přidejte jednu nebo více složek."
 sidebar.projects.createFailed: "Nelze vytvořit projekt"
+sidebar.projects.createShareAgents: "Sdílet s agenty"
+sidebar.projects.createShareHint: "Nepovinné – zaškrtnutí agenti tento projekt také uvidí."
 sidebar.projects.createTitle: "Nový projekt"
 sidebar.projects.createdInPreviousContext: "Projekt byl vytvořen v předchozím připojení nebo profilu. Přepněte se zpět, abyste jej našli; soubor IDEA.md nebyl zapsán."
 sidebar.projects.defaultIcon: "Výchozí ikona"
 sidebar.projects.deleteConfirm: "Tím se odstraní uložený projekt z Hermes. Soubory, git repos a pracovní stromy zůstávají nedotčeny."
+sidebar.projects.deleteForAllAgents: "Smazat pro všechny agenty"
+sidebar.projects.deleteSharedBody: "Tento projekt je sdílený s více než jedním agentem. Odeberte ho jen tomuto agentovi, nebo ho smažte pro všechny agenty."
 sidebar.projects.enter: "Otevřít {0}"
 sidebar.projects.foldersLabel: "Složky"
 sidebar.projects.forceRemove: "Vynutit odstranění"
@@ -6511,6 +6707,7 @@ sidebar.projects.noColor: "Žádná barva"
 sidebar.projects.noFolders: "Zatím žádné složky."
 sidebar.projects.primaryBadge: "primární"
 sidebar.projects.removeFolder: "Odebrat"
+sidebar.projects.removeFromAgent: "Odebrat {0}"
 sidebar.projects.removeFromSidebar: "Skrýt od postranní lišty"
 sidebar.projects.removeWorktree: "Odstranit pracovní strom"
 sidebar.projects.removeWorktreeConfirm: "Odstranit pracovní strom z Gitu včetně jeho složky (větev zůstane), nebo jen skrýt jeho řádek v postranním panelu a ponechat jej na disku."
@@ -6520,6 +6717,12 @@ sidebar.projects.renameTitle: "Přejmenovat projekt"
 sidebar.projects.reorder: "Změnit pořadí {0}"
 sidebar.projects.reveal: "Zobrazit ve složce"
 sidebar.projects.sectionLabel: "Projekty"
+sidebar.projects.shareAgents: "Sdílet s agenty…"
+sidebar.projects.shareAgentsHint: "Vyberte, kteří agenti zde tento projekt uvidí."
+sidebar.projects.shareAgentsRequired: "Nechte připojeného aspoň jednoho agenta."
+sidebar.projects.shareAgentsSave: "Uložit"
+sidebar.projects.shareAgentsTitle: "Sdílet „{0}“"
+sidebar.projects.sharedWith: "Sdíleno s {0}"
 sidebar.projects.showAllCount: "Zobrazit všechny relace ({0})"
 sidebar.projects.showAllSessions: "Zobrazit všechny relace"
 sidebar.projects.staleBackend: "Aktualizujte backend Hermes, abyste mohli vytvářet projekty — váš backend je starší než tato desktopová aplikace (Nastavení → Aktualizace → Backend)."
@@ -6971,6 +7174,7 @@ statusStack.control.contractVerification: "Ověření"
 statusStack.control.controlUnavailable: "Ovládání relace není dostupné: {0}"
 statusStack.control.copyCriterion: "Kopírovat kritérium {0}"
 statusStack.control.copyFailure: "Kritérium se nepodařilo zkopírovat do schránky"
+statusStack.control.copyGoal: "Zkopírovat cíl"
 statusStack.control.copySuccess: "Kritérium bylo zkopírováno do schránky"
 statusStack.control.criteriaHeader: "Kritéria · {0}"
 statusStack.control.criterionLabel: "Kritérium"
@@ -6978,6 +7182,7 @@ statusStack.control.dismissError: "Skrýt chybu"
 statusStack.control.dismissGoal: "Zavřít cíl"
 statusStack.control.dismissLoop: "Skrýt smyčku"
 statusStack.control.dueWaitingForIdle: "ke splnění — čeká na volno"
+statusStack.control.editGoal: "Upravit cíl"
 statusStack.control.gateAttempts: "Pokusy: {0}/{1}"
 statusStack.control.gateCommand: "Příkaz"
 statusStack.control.gateTimeout: "Časový limit {0} s"
@@ -7023,6 +7228,7 @@ statusStack.control.resumeGoal: "Obnovit cíl"
 statusStack.control.resumeHeartbeat: "Obnovit prezenční signál"
 statusStack.control.resumeLoop: "Obnovit smyčku"
 statusStack.control.resumeNow: "Obnovit nyní"
+statusStack.control.stopGoal: "Zastavit cíl"
 statusStack.control.stopLoop: "Zastavit smyčku"
 statusStack.control.stopLoopConfirmBody: "Opravdu chcete tuto smyčku zastavit?"
 statusStack.control.stopLoopConfirmTitle: "Zastavit smyčku?"
@@ -7327,6 +7533,7 @@ webhooks.subscriptions: "Odběry ({0})"
 webhooks.webhookUrl: "URL webhooku"
 zones.closeAll: "Zavřít vše"
 zones.closeOthers: "Zavřít ostatní"
+zones.closePane: "Zavřít panel a ponechat karty"
 zones.closeRunningBody: "Tento chat stále pracuje nebo čeká na váš vstup. Zavřením karty jej pouze skryjete — relace si zachová průběh a lze ji znovu otevřít z postranního panelu."
 zones.closeRunningConfirm: "Zavřít kartu"
 zones.closeRunningTitle: "Zavřít aktivní kartu?"
