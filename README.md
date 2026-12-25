@@ -7,7 +7,7 @@
 ## Instalace / Install
 
 ```bash
-hermes plugins install ostravajih/hermes-lang-cs --ref v1.1.1 --enable
+hermes plugins install ostravajih/hermes-lang-cs --enable
 hermes config set display.language cs
 ```
 
