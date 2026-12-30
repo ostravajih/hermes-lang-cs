@@ -1,5 +1,6 @@
 name: hermes-lang-cs
 version: 1.1.2
+requires_hermes: ">=0.21.6"
 description: >-
   Czech (Čeština) language pack for Hermes Agent 1.1.2 — CLI, gateway, Ink TUI and Desktop.
   Česká lokalizace pro Hermes Agent 1.1.2.
